@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" fill="none">
+<rect width="1200" height="1200" rx="80" fill="#0F172A"/>
+<rect x="60" y="60" width="1080" height="1080" rx="56" fill="url(#g)"/>
+<path d="M240 860C320 650 470 520 650 520C810 520 930 626 980 760" stroke="#F8FAFC" stroke-width="28" stroke-linecap="round"/>
+<circle cx="600" cy="380" r="150" stroke="#F8FAFC" stroke-width="28"/>
+<text x="94" y="1110" fill="#F8FAFC" font-family="Georgia, serif" font-size="96">Aylin G.</text>
+<defs><linearGradient id="g" x1="90" y1="60" x2="1060" y2="1130" gradientUnits="userSpaceOnUse"><stop stop-color="#1D4ED8"/><stop offset="0.55" stop-color="#0F766E"/><stop offset="1" stop-color="#0F172A"/></linearGradient></defs>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+<rect width="1200" height="630" rx="40" fill="#08111F"/>
+<rect x="24" y="24" width="1152" height="582" rx="28" fill="url(#g)"/>
+<text x="72" y="220" fill="#E2E8F0" font-family="Georgia, serif" font-size="96">Aylin G.</text>
+<text x="72" y="314" fill="#F8FAFC" font-family="Arial, sans-serif" font-size="44">Technological Solutions, Built End to End.</text>
+<text x="72" y="380" fill="#CBD5E1" font-family="Arial, sans-serif" font-size="28">Computer engineer focused on full stack web development and product building.</text>
+<defs><linearGradient id="g" x1="72" y1="44" x2="1072" y2="592" gradientUnits="userSpaceOnUse"><stop stop-color="#1E3A8A"/><stop offset="0.55" stop-color="#0F766E"/><stop offset="1" stop-color="#111827"/></linearGradient></defs>
+</svg>
