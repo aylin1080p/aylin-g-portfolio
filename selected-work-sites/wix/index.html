@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wix (Demo)</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --panel: rgba(255, 255, 255, 0.06);
+        --panel-2: rgba(255, 255, 255, 0.09);
+        --text: rgba(255, 255, 255, 0.88);
+        --muted: rgba(255, 255, 255, 0.64);
+        --accent: #7c3aed;
+        --accent2: #22c55e;
+        --ring: rgba(124, 58, 237, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+          "Segoe UI Emoji";
+        color: var(--text);
+        background:
+          radial-gradient(1100px 700px at 20% 0%, rgba(124, 58, 237, 0.34), transparent 55%),
+          radial-gradient(1000px 700px at 85% 10%, rgba(34, 197, 94, 0.18), transparent 60%),
+          linear-gradient(180deg, #070b12 0%, #0b1220 55%, #070b12 100%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 1.25rem;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        backdrop-filter: blur(10px);
+        background: rgba(11, 18, 32, 0.66);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        justify-content: space-between;
+        padding: 0.8rem 1.25rem;
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .dot {
+        width: 0.85rem;
+        height: 0.85rem;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent), #60a5fa);
+        box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.12);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 0.9rem;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .nav-links a {
+        padding: 0.45rem 0.6rem;
+        border-radius: 0.8rem;
+      }
+
+      .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.84);
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.55rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(124, 58, 237, 0.18);
+        border: 1px solid rgba(124, 58, 237, 0.35);
+        box-shadow: 0 18px 50px rgba(124, 58, 237, 0.18);
+        color: rgba(255, 255, 255, 0.9);
+        cursor: pointer;
+      }
+
+      .cta:focus-visible {
+        outline: 3px solid var(--ring);
+        outline-offset: 2px;
+      }
+
+      .hero {
+        padding: 3.5rem 0 2.4rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 1.25rem;
+        align-items: start;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3.3rem);
+        letter-spacing: -0.04em;
+        line-height: 1.02;
+      }
+
+      .lead {
+        color: var(--muted);
+        font-size: 1.06rem;
+        line-height: 1.55;
+        max-width: 46rem;
+        margin-top: 0.9rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+        margin-top: 1.2rem;
+      }
+
+      .btn {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.7rem 0.95rem;
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.92), rgba(96, 165, 250, 0.86));
+        border-color: rgba(124, 58, 237, 0.2);
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 1.2rem;
+        padding: 1rem;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.7rem;
+      }
+
+      .stat {
+        background: var(--panel-2);
+        border-radius: 1rem;
+        padding: 0.9rem;
+      }
+
+      .stat b {
+        display: block;
+        font-size: 1.1rem;
+        letter-spacing: -0.02em;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .section {
+        padding: 2.2rem 0;
+      }
+
+      .section h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.4rem;
+        letter-spacing: -0.02em;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.9rem;
+      }
+
+      .feature {
+        padding: 1rem;
+        border-radius: 1.2rem;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .feature small {
+        display: inline-flex;
+        gap: 0.4rem;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.7);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+      }
+
+      .feature p {
+        margin: 0.5rem 0 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .builder {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        align-items: start;
+      }
+
+      .builder .preview {
+        border-radius: 1.2rem;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background:
+          radial-gradient(500px 300px at 0% 0%, rgba(96, 165, 250, 0.26), transparent 55%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      }
+
+      .preview-top {
+        display: flex;
+        gap: 0.4rem;
+        padding: 0.7rem 0.9rem;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.85rem;
+      }
+
+      .bubble {
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.22);
+      }
+
+      .preview-body {
+        padding: 1rem;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 0.7rem 0 1rem;
+      }
+
+      .chip {
+        padding: 0.38rem 0.6rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      .chip[aria-pressed="true"] {
+        border-color: rgba(34, 197, 94, 0.6);
+        background: rgba(34, 197, 94, 0.16);
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 1.25rem;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: rgba(255, 255, 255, 0.9);
+        padding: 0.65rem 0.85rem;
+        border-radius: 999px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease;
+        font-size: 0.92rem;
+        backdrop-filter: blur(8px);
+      }
+
+      .toast.is-on {
+        opacity: 1;
+      }
+
+      footer {
+        padding: 2.5rem 0 3rem;
+        color: rgba(255, 255, 255, 0.6);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 2.4rem;
+      }
+
+      .fineprint {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .builder {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="Wix demo home"><span class="dot"></span>Wix<span style="opacity:.6;">Demo</span></a>
+        <nav class="nav-links" aria-label="Top navigation">
+          <a href="#templates">Templates</a>
+          <a href="#builder">Builder</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+        <button class="cta" id="startBtn" type="button">Start building <span aria-hidden="true">→</span></button>
+      </div>
+    </header>
+
+    <main id="top" class="wrap">
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <h1>Build a site that feels like a product.</h1>
+            <p class="lead">
+              This is a lightweight demo page designed to be embedded in an iframe. Click around, scroll, and watch how it behaves
+              inside the portfolio monitor.
+            </p>
+            <div class="hero-actions">
+              <button class="btn primary" type="button" id="deployBtn">Publish now</button>
+              <button class="btn" type="button" id="learnBtn">See how it works</button>
+            </div>
+          </div>
+          <aside class="card">
+            <div class="stats" aria-label="Quick stats">
+              <div class="stat"><b id="sitesCount">1,284</b><span>sites shipped this week</span></div>
+              <div class="stat"><b>98/100</b><span>performance score</span></div>
+              <div class="stat"><b>0.2s</b><span>instant preview</span></div>
+              <div class="stat"><b>∞</b><span>layouts possible</span></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="templates" class="section">
+        <h2>Templates that adapt</h2>
+        <div class="grid-3">
+          <div class="feature">
+            <small><span aria-hidden="true">◆</span> Portfolio</small>
+            <p>Minimal, typography-forward layouts that keep the focus on your work.</p>
+          </div>
+          <div class="feature">
+            <small><span aria-hidden="true">◆</span> Studio</small>
+            <p>Bold hero moments, sections that reveal progressively, and strong composition.</p>
+          </div>
+          <div class="feature">
+            <small><span aria-hidden="true">◆</span> Shop</small>
+            <p>Product grids, fast filtering, and checkout-ready building blocks.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="builder" class="section">
+        <h2>Drag, drop, refine</h2>
+        <div class="builder">
+          <div class="feature">
+            <small><span aria-hidden="true">◆</span> Editing mode</small>
+            <p>
+              Toggle building blocks below. This is intentionally interactive so you can verify that iframe clicks work correctly.
+            </p>
+            <div class="chip-row" role="group" aria-label="Builder blocks">
+              <button class="chip" type="button" aria-pressed="true" data-chip="hero">Hero</button>
+              <button class="chip" type="button" aria-pressed="true" data-chip="grid">Grid</button>
+              <button class="chip" type="button" aria-pressed="true" data-chip="cta">CTA</button>
+              <button class="chip" type="button" aria-pressed="false" data-chip="blog">Blog</button>
+              <button class="chip" type="button" aria-pressed="false" data-chip="shop">Shop</button>
+            </div>
+          </div>
+          <div class="preview" aria-label="Preview panel">
+            <div class="preview-top">
+              <span class="bubble"></span><span class="bubble"></span><span class="bubble"></span>
+              <span style="margin-left:.6rem;opacity:.8;">Preview</span>
+            </div>
+            <div class="preview-body" id="previewBody">
+              <div style="display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;flex-wrap:wrap;">
+                <div>
+                  <div style="font-weight:700;letter-spacing:-0.02em;">Aylin Studio</div>
+                  <div style="color:rgba(255,255,255,.62);margin-top:.2rem;">A demo layout inside an iframe</div>
+                </div>
+                <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+                  <span style="padding:.3rem .55rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);">Vite</span>
+                  <span style="padding:.3rem .55rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);">Node.js</span>
+                  <span style="padding:.3rem .55rem;border-radius:999px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.32);">Live</span>
+                </div>
+              </div>
+              <div style="margin-top:1rem;display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;">
+                <div style="height:86px;border-radius:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);"></div>
+                <div style="height:86px;border-radius:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);"></div>
+                <div style="height:86px;border-radius:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);"></div>
+                <div style="height:86px;border-radius:1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <h2>Features</h2>
+        <div class="grid-3">
+          <div class="feature"><small><span aria-hidden="true">◆</span> Performance</small><p>Fast by default. Minimal JS, optimized layout.</p></div>
+          <div class="feature"><small><span aria-hidden="true">◆</span> Accessibility</small><p>Keyboard friendly components and focus states.</p></div>
+          <div class="feature"><small><span aria-hidden="true">◆</span> SEO</small><p>Semantic markup and predictable heading structure.</p></div>
+        </div>
+      </section>
+
+      <section id="pricing" class="section">
+        <h2>Pricing</h2>
+        <div class="grid-3">
+          <div class="feature"><small><span aria-hidden="true">◆</span> Starter</small><p>$0. Build and test ideas quickly.</p></div>
+          <div class="feature"><small><span aria-hidden="true">◆</span> Pro</small><p>$16. Ship production sites with confidence.</p></div>
+          <div class="feature"><small><span aria-hidden="true">◆</span> Studio</small><p>$39. Teams, roles, and collaboration tools.</p></div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="fineprint">
+          <span>Wix Demo page. Built for iframe embedding.</span>
+          <a href="#top" style="color:rgba(255,255,255,.78);">Back to top</a>
+        </div>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const toast = document.getElementById('toast');
+      const sitesCount = document.getElementById('sitesCount');
+      const startBtn = document.getElementById('startBtn');
+      const deployBtn = document.getElementById('deployBtn');
+      const learnBtn = document.getElementById('learnBtn');
+      const previewBody = document.getElementById('previewBody');
+
+      const showToast = (msg) => {
+        toast.textContent = msg;
+        toast.classList.add('is-on');
+        window.clearTimeout(showToast._t);
+        showToast._t = window.setTimeout(() => toast.classList.remove('is-on'), 1100);
+      };
+
+      startBtn.addEventListener('click', () => showToast('Builder opened (demo).'));
+      deployBtn.addEventListener('click', () => {
+        const n = 1200 + Math.floor(Math.random() * 400);
+        sitesCount.textContent = n.toLocaleString();
+        showToast('Published. Score: 98/100.');
+      });
+      learnBtn.addEventListener('click', () => showToast('Scroll to see more sections.'));
+
+      document.querySelectorAll('[data-chip]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const pressed = chip.getAttribute('aria-pressed') === 'true';
+          chip.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+          const on = chip.getAttribute('aria-pressed') === 'true';
+          showToast(`${chip.dataset.chip}: ${on ? 'on' : 'off'}`);
+          previewBody.style.opacity = 1;
+        });
+      });
+    </script>
+    <script src="../embed-bridge.js"></script>
+  </body>
+</html>

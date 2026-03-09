@@ -99,6 +99,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  /* Keep the monitor from feeling stretched on wide desktops. */
+  max-width: 56rem;
+  margin: 0 auto;
 }
 
 .selected-work-frame {
@@ -111,11 +114,10 @@
 
 .selected-work-track {
   display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  overflow: hidden;
   border-radius: 1.35rem;
   background: #293856;
+  scroll-behavior: smooth;
 }
 
 .selected-work-track::-webkit-scrollbar {
@@ -126,6 +128,9 @@
   min-width: 100%;
   scroll-snap-align: center;
   position: relative;
+  content-visibility: auto;
+  /* Avoid reserving a giant placeholder height that can create extra empty stretch below. */
+  contain-intrinsic-size: 1px 1px;
 }
 
 .selected-work-browser {
@@ -166,24 +171,35 @@
   overflow: hidden;
 }
 
-.selected-work-image {
+.selected-work-page {
+  position: absolute;
+  inset: 0;
+  /* Used by JS to manage the embedded page; keep lightweight. */
+  will-change: transform;
+}
+
+.selected-work-iframe {
   width: 100%;
   height: 100%;
+  border: 0;
+  display: block;
+  background: #ffffff;
+}
+
+/* Legacy screenshot support (kept harmless if not used). */
+.selected-work-image {
+  width: 100%;
+  height: auto;
   object-fit: cover;
   display: block;
 }
 
 .selected-work-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(62, 76, 109, 0.04), rgba(43, 56, 84, 0.2) 45%, rgba(25, 35, 57, 0.84));
+  display: none;
 }
 
 .selected-work-caption {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  padding: 1.35rem;
+  display: none;
 }
 
 .selected-work-caption-inner {
@@ -222,7 +238,7 @@
 
 .selected-work-stand {
   width: 16%;
-  height: 4rem;
+  height: 3rem;
   margin-top: -0.1rem;
   background: linear-gradient(180deg, rgba(57, 71, 104, 0.94), rgba(32, 44, 70, 0.98));
   clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%);
@@ -230,7 +246,7 @@
 
 .selected-work-base {
   width: 46%;
-  height: 1rem;
+  height: 0.85rem;
   margin-top: -0.1rem;
   border-radius: 999px;
   background: linear-gradient(180deg, rgba(89, 104, 139, 0.98), rgba(42, 54, 83, 1));
@@ -254,6 +270,14 @@
   .selected-work-stage {
     order: 1;
   }
+
+  .selected-work-track {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  /* On mobile/tablet: iframe scroll stays native inside the iframe; the track can still swipe horizontally. */
 }
 
 @media (max-width: 767px) {

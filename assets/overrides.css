@@ -135,7 +135,6 @@ body {
   .selected-work-stage,
   .selected-work-monitor,
   .selected-work-frame,
-  .selected-work-track,
   .selected-work-slide {
     max-width: 100% !important;
     overflow-x: hidden !important;
@@ -143,6 +142,18 @@ body {
 
   .selected-work-shell .container {
     overflow-x: clip !important;
+  }
+
+  .selected-work-track {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    scroll-snap-type: x mandatory !important;
+  }
+
+  .selected-work-slide {
+    scroll-snap-align: center !important;
   }
 
   .selected-work-shell .superscript-wrap {
@@ -167,6 +178,11 @@ body {
   .selected-work-frame {
     padding: 0.65rem !important;
     border-radius: 1.3rem !important;
+  }
+
+  .selected-work-visual {
+    /* Keep the monitor proportions consistent with desktop (see selected-work.css). */
+    aspect-ratio: 16 / 10 !important;
   }
 
   .selected-work-browser {

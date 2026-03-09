@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trendyol (Demo)</title>
+    <style>
+      :root {
+        --bg: #0c0f16;
+        --panel: rgba(255, 255, 255, 0.07);
+        --panel2: rgba(255, 255, 255, 0.1);
+        --text: rgba(255, 255, 255, 0.9);
+        --muted: rgba(255, 255, 255, 0.64);
+        --accent: #ff6a00;
+        --accent2: #60a5fa;
+        --ring: rgba(255, 106, 0, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+        color: var(--text);
+        background:
+          radial-gradient(900px 600px at 20% 0%, rgba(255, 106, 0, 0.26), transparent 55%),
+          radial-gradient(900px 600px at 90% 10%, rgba(96, 165, 250, 0.18), transparent 60%),
+          linear-gradient(180deg, #070912 0%, #0c0f16 55%, #070912 100%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        background: rgba(12, 15, 22, 0.72);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .topbar-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0.9rem 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        justify-content: space-between;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .logo-badge {
+        width: 1.1rem;
+        height: 1.1rem;
+        border-radius: 0.35rem;
+        background: linear-gradient(135deg, rgba(255, 106, 0, 1), rgba(255, 226, 0, 0.9));
+        box-shadow: 0 0 0 6px rgba(255, 106, 0, 0.12);
+      }
+
+      .search {
+        flex: 1;
+        max-width: 520px;
+        display: flex;
+        gap: 0.55rem;
+        align-items: center;
+        padding: 0.55rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .search input {
+        background: transparent;
+        border: 0;
+        outline: none;
+        color: rgba(255, 255, 255, 0.92);
+        width: 100%;
+        font-size: 0.95rem;
+      }
+
+      .pill {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.82);
+        padding: 0.45rem 0.7rem;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+
+      .pill:focus-visible {
+        outline: 3px solid var(--ring);
+        outline-offset: 2px;
+      }
+
+      .wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1.25rem;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 1rem;
+        align-items: stretch;
+        margin-top: 0.5rem;
+      }
+
+      .panel {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 1.2rem;
+        padding: 1rem;
+      }
+
+      h1 {
+        margin: 0;
+        letter-spacing: -0.04em;
+        font-size: clamp(1.7rem, 3vw, 2.6rem);
+        line-height: 1.04;
+      }
+
+      .sub {
+        margin: 0.75rem 0 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.9rem;
+      }
+
+      .filters button {
+        appearance: none;
+        border: 0;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.85);
+        padding: 0.5rem 0.7rem;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 0.92rem;
+      }
+
+      .filters button[aria-pressed="true"] {
+        background: rgba(255, 106, 0, 0.16);
+        border-color: rgba(255, 106, 0, 0.35);
+      }
+
+      .cart {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .cart strong {
+        font-size: 1.05rem;
+      }
+
+      .grid {
+        margin-top: 1rem;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.9rem;
+      }
+
+      .card {
+        border-radius: 1.1rem;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+        display: flex;
+        flex-direction: column;
+        min-height: 260px;
+      }
+
+      .thumb {
+        height: 140px;
+        background:
+          radial-gradient(260px 160px at 20% 10%, rgba(255, 106, 0, 0.35), transparent 60%),
+          radial-gradient(220px 160px at 90% 25%, rgba(96, 165, 250, 0.25), transparent 65%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      }
+
+      .content {
+        padding: 0.9rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        flex: 1;
+      }
+
+      .name {
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .meta {
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.35;
+      }
+
+      .price-row {
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+      }
+
+      .price {
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .add {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 0.45rem 0.7rem;
+        cursor: pointer;
+        background: rgba(255, 106, 0, 0.18);
+        border: 1px solid rgba(255, 106, 0, 0.35);
+        color: rgba(255, 255, 255, 0.92);
+      }
+
+      .add:hover {
+        transform: translateY(-1px);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 1.25rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        padding: 0.65rem 0.85rem;
+        border-radius: 999px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 160ms ease;
+        color: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+      }
+
+      .toast.is-on {
+        opacity: 1;
+      }
+
+      footer {
+        margin-top: 2.4rem;
+        padding: 2.2rem 0 2.8rem;
+        color: rgba(255, 255, 255, 0.6);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      @media (max-width: 980px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .search {
+          display: none;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="logo" href="#top" aria-label="Trendyol demo home"><span class="logo-badge"></span>Trendyol<span style="opacity:.6;">Demo</span></a>
+        <div class="search" role="search">
+          <span aria-hidden="true" style="opacity:.7;">⌕</span>
+          <input id="q" placeholder="Search products (demo)..." autocomplete="off" />
+        </div>
+        <button class="pill" id="accountBtn" type="button">Account</button>
+      </div>
+    </header>
+
+    <main id="top" class="wrap">
+      <section class="hero">
+        <div class="panel">
+          <h1>Fast browsing. Clean filters. Instant cart.</h1>
+          <p class="sub">This demo listing is intentionally scrollable and clickable for iframe embedding tests.</p>
+          <div class="filters" role="group" aria-label="Filters">
+            <button type="button" data-filter="All" aria-pressed="true">All</button>
+            <button type="button" data-filter="New" aria-pressed="false">New</button>
+            <button type="button" data-filter="Sale" aria-pressed="false">Sale</button>
+            <button type="button" data-filter="Popular" aria-pressed="false">Popular</button>
+            <button type="button" data-filter="Eco" aria-pressed="false">Eco</button>
+          </div>
+        </div>
+        <div class="panel cart" aria-label="Cart summary">
+          <div>
+            <div style="color:rgba(255,255,255,.66);font-size:.92rem;">Cart</div>
+            <strong><span id="cartCount">0</span> items</strong>
+          </div>
+          <button class="pill" id="checkoutBtn" type="button">Checkout</button>
+        </div>
+      </section>
+
+      <section class="grid" id="grid" aria-label="Product grid"></section>
+
+      <footer>
+        <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+          <span>Trendyol Demo page. Built for iframe embedding.</span>
+          <a href="#top" style="color:rgba(255,255,255,.78);">Back to top</a>
+        </div>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const grid = document.getElementById('grid');
+      const toast = document.getElementById('toast');
+      const cartCountEl = document.getElementById('cartCount');
+      const q = document.getElementById('q');
+      let cartCount = 0;
+      let activeFilter = 'All';
+
+      const products = Array.from({ length: 28 }, (_, i) => {
+        const tags = [];
+        if (i % 3 === 0) tags.push('New');
+        if (i % 4 === 0) tags.push('Sale');
+        if (i % 5 === 0) tags.push('Popular');
+        if (i % 7 === 0) tags.push('Eco');
+        return {
+          id: i + 1,
+          name: `Product ${String(i + 1).padStart(2, '0')}`,
+          tags,
+          price: (9 + (i % 9) * 3 + (i % 2 ? 0.99 : 0.49)).toFixed(2),
+        };
+      });
+
+      const showToast = (msg) => {
+        toast.textContent = msg;
+        toast.classList.add('is-on');
+        window.clearTimeout(showToast._t);
+        showToast._t = window.setTimeout(() => toast.classList.remove('is-on'), 900);
+      };
+
+      const render = () => {
+        const query = (q?.value || '').trim().toLowerCase();
+        const list = products.filter((p) => {
+          const okFilter = activeFilter === 'All' ? true : p.tags.includes(activeFilter);
+          const okQuery = !query ? true : p.name.toLowerCase().includes(query);
+          return okFilter && okQuery;
+        });
+
+        grid.innerHTML = list
+          .map((p) => {
+            const tag = p.tags[0] || 'All';
+            return `
+              <article class="card" data-id="${p.id}">
+                <div class="thumb" aria-hidden="true"></div>
+                <div class="content">
+                  <div class="name">${p.name}</div>
+                  <div class="meta">${tag} · Ships tomorrow · Free returns</div>
+                  <div class="price-row">
+                    <div class="price">$${p.price}</div>
+                    <button class="add" type="button" data-add="${p.id}">Add</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      };
+
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          document.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          render();
+          showToast(`Filter: ${activeFilter}`);
+        });
+      });
+
+      grid.addEventListener('click', (e) => {
+        const add = e.target.closest('[data-add]');
+        if (!add) return;
+        cartCount += 1;
+        cartCountEl.textContent = String(cartCount);
+        showToast('Added to cart.');
+      });
+
+      q?.addEventListener('input', () => render());
+
+      document.getElementById('checkoutBtn').addEventListener('click', () => showToast('Checkout (demo).'));
+      document.getElementById('accountBtn').addEventListener('click', () => showToast('Account (demo).'));
+
+      render();
+    </script>
+    <script src="../embed-bridge.js"></script>
+  </body>
+</html>
