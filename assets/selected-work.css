@@ -1,5 +1,5 @@
 .selected-work-shell {
-  padding-top: 2rem;
+  padding-top: 1rem;
 }
 
 .selected-work-grid {
@@ -28,7 +28,7 @@
   gap: 0.75rem;
   padding: 1rem 1.1rem;
   border-radius: 1.25rem;
-  background: rgba(15, 23, 42, 0.04);
+  background: rgba(221, 228, 240, 0.08);
   color: var(--colors--neutral-06);
   cursor: pointer;
   transition: transform 220ms ease, background-color 220ms ease, color 220ms ease;
@@ -37,15 +37,15 @@
 .selected-work-item:hover,
 .selected-work-item:focus-visible {
   transform: translateX(0.3rem);
-  background: rgba(15, 23, 42, 0.08);
+  background: rgba(221, 228, 240, 0.14);
   outline: none;
 }
 
 .selected-work-item.is-active {
-  background: var(--colors--neutral-06);
-  color: var(--colors--neutral-01);
+  background: rgba(242, 245, 250, 0.92);
+  color: #32415f;
   transform: translateX(0.45rem);
-  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
 }
 
 .selected-work-kicker {
@@ -78,7 +78,7 @@
 }
 
 .selected-work-hint {
-  color: var(--colors--primary);
+  color: #4d5d7f;
   opacity: 0;
   transform: translateY(0.35rem);
   transition: opacity 220ms ease, transform 220ms ease;
@@ -105,7 +105,7 @@
   width: 100%;
   padding: 1rem;
   border-radius: 2rem;
-  background: linear-gradient(160deg, rgba(13, 18, 27, 0.98), rgba(41, 46, 60, 0.94));
+  background: linear-gradient(160deg, rgba(31, 42, 67, 0.98), rgba(56, 70, 103, 0.94));
   box-shadow: 0 40px 80px rgba(15, 23, 42, 0.22);
 }
 
@@ -115,7 +115,7 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   border-radius: 1.35rem;
-  background: #0b1220;
+  background: #293856;
 }
 
 .selected-work-track::-webkit-scrollbar {
@@ -134,8 +134,8 @@
   align-items: center;
   gap: 0.9rem;
   padding: 0 1rem;
-  background: linear-gradient(180deg, rgba(22, 27, 38, 0.92), rgba(12, 16, 24, 0.96));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(73, 89, 126, 0.92), rgba(49, 63, 96, 0.96));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .selected-work-dots {
@@ -176,7 +176,7 @@
 .selected-work-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.04), rgba(15, 23, 42, 0.18) 45%, rgba(15, 23, 42, 0.82));
+  background: linear-gradient(180deg, rgba(62, 76, 109, 0.04), rgba(43, 56, 84, 0.2) 45%, rgba(25, 35, 57, 0.84));
 }
 
 .selected-work-caption {
@@ -191,14 +191,14 @@
 }
 
 .selected-work-caption-title {
-  color: #fff;
+  color: #f2f5fa;
   font-size: 1.22rem;
   line-height: 1.1;
   margin-bottom: 0.35rem;
 }
 
 .selected-work-caption-text {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(233, 239, 247, 0.86);
   font-size: 0.95rem;
   line-height: 1.45;
   margin-bottom: 0.8rem;
@@ -208,9 +208,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f2f5fa;
+  background: rgba(221, 228, 240, 0.12);
+  border: 1px solid rgba(221, 228, 240, 0.22);
   padding: 0.62rem 0.86rem;
   border-radius: 999px;
   backdrop-filter: blur(8px);
@@ -224,7 +224,7 @@
   width: 16%;
   height: 4rem;
   margin-top: -0.1rem;
-  background: linear-gradient(180deg, rgba(24, 29, 39, 0.94), rgba(13, 18, 27, 0.98));
+  background: linear-gradient(180deg, rgba(57, 71, 104, 0.94), rgba(32, 44, 70, 0.98));
   clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%);
 }
 
@@ -233,7 +233,7 @@
   height: 1rem;
   margin-top: -0.1rem;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(43, 48, 61, 0.98), rgba(16, 21, 31, 1));
+  background: linear-gradient(180deg, rgba(89, 104, 139, 0.98), rgba(42, 54, 83, 1));
   box-shadow: 0 20px 35px rgba(15, 23, 42, 0.24);
 }
 
