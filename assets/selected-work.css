@@ -171,69 +171,87 @@
   overflow: hidden;
 }
 
-.selected-work-page {
+.selected-work-card {
   position: absolute;
   inset: 0;
-  /* Used by JS to manage the embedded page; keep lightweight. */
-  will-change: transform;
-}
-
-.selected-work-iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-  background: #ffffff;
-}
-
-/* Legacy screenshot support (kept harmless if not used). */
-.selected-work-image {
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-  display: block;
-}
-
-.selected-work-overlay {
-  display: none;
-}
-
-.selected-work-caption {
-  display: none;
-}
-
-.selected-work-caption-inner {
-  max-width: 24rem;
-}
-
-.selected-work-caption-title {
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  text-decoration: none;
   color: #f2f5fa;
-  font-size: 1.22rem;
-  line-height: 1.1;
-  margin-bottom: 0.35rem;
+  background:
+    radial-gradient(circle at top right, rgba(221, 228, 240, 0.18), transparent 32%),
+    linear-gradient(145deg, rgba(45, 59, 91, 0.98), rgba(27, 38, 61, 0.96));
+  transition: transform 220ms ease, background-color 220ms ease;
 }
 
-.selected-work-caption-text {
+.selected-work-card:hover,
+.selected-work-card:focus-visible {
+  transform: scale(1.01);
+  outline: none;
+}
+
+.selected-work-card-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  max-width: 31rem;
+}
+
+.selected-work-card-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(242, 245, 250, 0.66);
+}
+
+.selected-work-card-title {
+  font-size: clamp(2rem, 3vw, 3.2rem);
+  line-height: 0.96;
+  margin: 0;
+}
+
+.selected-work-card-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
   color: rgba(233, 239, 247, 0.86);
-  font-size: 0.95rem;
-  line-height: 1.45;
-  margin-bottom: 0.8rem;
 }
 
-.selected-work-caption-link {
+.selected-work-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.selected-work-tags span,
+.selected-work-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: #f2f5fa;
-  background: rgba(221, 228, 240, 0.12);
-  border: 1px solid rgba(221, 228, 240, 0.22);
-  padding: 0.62rem 0.86rem;
   border-radius: 999px;
-  backdrop-filter: blur(8px);
 }
 
-.selected-work-caption-link::after {
+.selected-work-tags span {
+  padding: 0.42rem 0.72rem;
+  background: rgba(221, 228, 240, 0.1);
+  border: 1px solid rgba(221, 228, 240, 0.18);
+  color: rgba(242, 245, 250, 0.8);
+  font-size: 0.8rem;
+}
+
+.selected-work-cta {
+  margin-top: 0.35rem;
+  padding: 0.7rem 1rem;
+  background: rgba(242, 245, 250, 0.94);
+  color: #32415f;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.selected-work-cta::after {
   content: "↗";
+  margin-left: 0.45rem;
 }
 
 .selected-work-stand {
@@ -277,7 +295,6 @@
     scrollbar-width: none;
   }
 
-  /* On mobile/tablet: iframe scroll stays native inside the iframe; the track can still swipe horizontally. */
 }
 
 @media (max-width: 767px) {
@@ -299,15 +316,15 @@
     height: 2.35rem;
   }
 
-  .selected-work-caption {
+  .selected-work-card {
     padding: 1rem;
   }
 
-  .selected-work-caption-title {
-    font-size: 1rem;
+  .selected-work-card-title {
+    font-size: 1.6rem;
   }
 
-  .selected-work-caption-text {
-    font-size: 0.82rem;
+  .selected-work-card-text {
+    font-size: 0.88rem;
   }
 }
